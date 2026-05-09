@@ -1,9 +1,4 @@
 {
-  "functions": {
-    "app.py": {
-      "includeFiles": ["data/**", "templates/**"]
-    }
-  },
   "builds": [
     {
       "src": "app.py",
