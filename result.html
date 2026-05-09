@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommended Watches</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f172a, #1e293b);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #facc15;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #22c55e;
+            font-size: 22px;
+        }
+
+        .item {
+            margin: 8px 0;
+            padding: 8px 10px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 8px;
+        }
+
+        strong {
+            color: #facc15;
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 20px;
+            border: none;
+            background: #facc15;
+            color: black;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⌚ Top Watch Recommendations</h1>
+
+    {% if recommendations and recommendations|length > 0 %}
+        <div class="grid">
+            {% for watch in recommendations %}
+                <div class="card">
+                    <h2>{{ watch.get('Brand', 'N/A') }}</h2>
+                    <div class="item"><strong>Family:</strong> {{ watch.get('Family', 'N/A') }}</div>
+                    <div class="item"><strong>Name:</strong> {{ watch.get('Name', 'N/A') }}</div>
+                    <div class="item"><strong>Reference:</strong> {{ watch.get('Reference', 'N/A') }}</div>
+                    <div class="item"><strong>Case Material:</strong> {{ watch.get('Case Material', 'N/A') }}</div>
+                    <div class="item"><strong>Dial Color:</strong> {{ watch.get('Dial Color', 'N/A') }}</div>
+                    <div class="item"><strong>Diameter:</strong> {{ watch.get('Diameter', 'N/A') }}</div>
+                    <div class="item"><strong>Height:</strong> {{ watch.get('Height', 'N/A') }}</div>
+                    <div class="item"><strong>Water Resistance:</strong> {{ watch.get('W/R', 'N/A') }}</div>
+                    <div class="item"><strong>Glass:</strong> {{ watch.get('Glass', 'N/A') }}</div>
+                    <div class="item"><strong>Shape:</strong> {{ watch.get('Shape', 'N/A') }}</div>
+                    <div class="item"><strong>Score:</strong> {{ watch.get('Score', 'N/A') }}</div>
+                    <div class="item"><strong>Description:</strong> {{ watch.get('Description', 'N/A') }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No recommendations found.</p>
+    {% endif %}
+
+    <form action="/">
+        <button class="btn">⬅ Back</button>
+    </form>
+</div>
+
+</body>
+</html>

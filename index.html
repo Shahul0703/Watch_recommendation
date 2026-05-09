@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Recommendation System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            margin: 0;
+            font-size: 38px;
+            color: #f8fafc;
+        }
+
+        .title p {
+            margin-top: 8px;
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        .main-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #facc15;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #e2e8f0;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        select, input[type="text"], input[type="number"] {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #facc15, #f59e0b);
+            color: #111827;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            opacity: 0.95;
+        }
+
+        .result-box {
+            min-height: 100%;
+        }
+
+        .result-card {
+            background: rgba(255,255,255,0.12);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .result-card h3 {
+            margin-top: 0;
+            color: #22c55e;
+            font-size: 24px;
+        }
+
+        .result-item {
+            margin: 10px 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .result-item strong {
+            color: #facc15;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #cbd5e1;
+            margin-top: 60px;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #cbd5e1;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .main-box {
+                grid-template-columns: 1fr;
+            }
+
+            .title h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">
+        <h1>⌚ Watch Recommendation System</h1>
+        <p>Find the best watch from the dataset based on your preferences</p>
+    </div>
+
+    <div class="main-box">
+
+        <!-- LEFT SIDE FORM -->
+        <div class="card">
+            <h2>Enter Your Preferences</h2>
+
+            <form action="/recommend" method="POST">
+
+                <div class="form-group">
+                    <label for="case_material">Case Material</label>
+                    <input type="text" name="case_material" id="case_material" placeholder="Eg: Steel, Gold, Titanium">
+                </div>
+
+                <div class="form-group">
+                    <label for="dial_color">Dial Color</label>
+                    <input type="text" name="dial_color" id="dial_color" placeholder="Eg: Black, Blue, White">
+                </div>
+
+                <div class="form-group">
+                    <label for="diameter">Diameter (mm)</label>
+                    <input type="number" step="0.01" name="diameter" id="diameter" placeholder="Enter diameter">
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Height / Thickness (mm)</label>
+                    <input type="number" step="0.01" name="height" id="height" placeholder="Enter height">
+                </div>
+
+                <div class="form-group">
+                    <label for="wr">Water Resistance</label>
+                    <input type="text" name="wr" id="wr" placeholder="Eg: 50m, 100m">
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Budget / Price</label>
+                    <input type="number" step="0.01" name="price" id="price" placeholder="Enter expected price">
+                </div>
+
+                <button type="submit" class="btn">Recommend Best Watch</button>
+            </form>
+
+            <div class="footer-note">
+                Fill the values based on your interest. The system will compare them with the dataset and suggest the closest watch.
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE RESULT -->
+        <div class="card result-box">
+            <h2>Recommended Watch</h2>
+
+            {% if recommendation %}
+    <div class="result-card">
+        <h3>{{ recommendation.get('Brand', 'Best Match Found') }}</h3>
+
+        <div class="result-item"><strong>Family:</strong> {{ recommendation.get('Family', 'N/A') }}</div>
+        <div class="result-item"><strong>Name:</strong> {{ recommendation.get('Name', 'N/A') }}</div>
+        <div class="result-item"><strong>Reference:</strong> {{ recommendation.get('Reference', 'N/A') }}</div>
+        <div class="result-item"><strong>Case Material:</strong> {{ recommendation.get('Case Material', 'N/A') }}</div>
+        <div class="result-item"><strong>Dial Color:</strong> {{ recommendation.get('Dial Color', 'N/A') }}</div>
+        <div class="result-item"><strong>Diameter:</strong> {{ recommendation.get('Diameter', 'N/A') }}</div>
+        <div class="result-item"><strong>Height:</strong> {{ recommendation.get('Height', 'N/A') }}</div>
+        <div class="result-item"><strong>Water Resistance:</strong> {{ recommendation.get('W/R', 'N/A') }}</div>
+        <div class="result-item"><strong>Glass:</strong> {{ recommendation.get('Glass', 'N/A') }}</div>
+        <div class="result-item"><strong>Shape:</strong> {{ recommendation.get('Shape', 'N/A') }}</div>
+        <div class="result-item"><strong>Score:</strong> {{ recommendation.get('Score', 'N/A') }}</div>
+        <div class="result-item"><strong>Description:</strong> {{ recommendation.get('Description', 'N/A') }}</div>
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h3>No recommendation yet</h3>
+        <p>Enter your preferences and click <b>Recommend Best Watch</b>.</p>
+    </div>
+{% endif %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
