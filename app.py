@@ -9,7 +9,8 @@ except Exception as e:
     recommend_watch = None
     import_error = traceback.format_exc()
 
-app = Flask(__name__)
+template_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates')
+app = Flask(__name__, template_folder=template_dir)
 app.config['PROPAGATE_EXCEPTIONS'] = True
 
 @app.route("/")
