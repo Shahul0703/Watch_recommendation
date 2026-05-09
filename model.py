@@ -8,7 +8,8 @@ from sklearn.decomposition import PCA
 
 import os
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "data", "watch_db.csv")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(BASE_DIR, "watch_db.csv")
 
 
 def extract_number(value):
